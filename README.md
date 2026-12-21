@@ -67,13 +67,71 @@ Mouse: drag to swipe, click to tap.
 
 ## Building
 
-1. Install Unity **2020.3.15f2**.
-2. Open this folder as a project.
-3. Build with the editor method `PortBuild.BuildWindows`, which writes `../Build/Feer.exe`:
+Building needs Windows (64-bit), a free Unity account, and about 9 GB of free space: Unity 2020.3.15f2 is a 2.9 GB download and takes about 5.5 GB once installed. That is the Unity version the original game was made with, and the project is built with it.
+
+### 1. Download Unity Hub
+
+Unity Hub is Unity's own free launcher, from [unity.com/download](https://unity.com/download). It holds the licence that Unity needs to build, even from the command line.
+
+### 2. Install Unity Hub
+
+Run the installer you downloaded.
+
+### 3. Sign in to Unity Hub
+
+Open Unity Hub and sign in with your Unity account. If you have none, make one at [id.unity.com](https://id.unity.com); it is free.
+
+### 4. Add a licence
+
+In Unity Hub, add a free Personal licence under Settings, Licenses.
+
+### 5. Download Unity 2020.3.15f2
+
+It is too old for Unity Hub's own list. Download its installer from Unity:
+
+- [UnitySetup64-2020.3.15f2.exe](https://download.unity3d.com/download_unity/6cf78cb77498/Windows64EditorInstaller/UnitySetup64-2020.3.15f2.exe) (2.9 GB), or
+- the 2020.3.15f2 entry in [Unity's download archive](https://unity.com/releases/editor/archive), which lists every version.
+
+### 6. Install Unity 2020.3.15f2
+
+Run the installer. It already has everything FEER needs to build for Windows, so no extra parts (modules) have to be chosen. It may be installed in any folder; `build.cmd` asks where it is.
+
+### 7. Run build.cmd
+
+Open `build.cmd` in this folder, or run it from PowerShell in this folder:
+
+```
+& '.\build.cmd'
+```
+
+### 8. Tell build.cmd where Unity is
+
+`build.cmd` asks where Unity 2020.3.15f2's `Unity.exe` is, and shows a path:
+
+- Press Enter to use that path.
+- Or type or paste another one, for example `D:\Tools\Unity 2020.3.15f2\Editor\Unity.exe`. Unity's own folder, or its `Editor` folder, works too.
+
+The path shown is the one used last time, which `build.cmd` keeps in `build-settings.txt`. That file belongs to this PC only, so `.gitignore` leaves it out of the repository; delete it to start again. The first time, the path shown is Unity Hub's own folder for editors. After three paths with no `Unity.exe`, `build.cmd` stops.
+
+### 9. Wait for the build
+
+Unity builds without opening its window. The first build takes longest, because Unity imports every file of the project first; it keeps that work in the `Library` folder, so later builds are quicker. At the end, `build.cmd` says whether it worked.
+
+### Where things end up
+
+- **The game:** `Feer.exe` in a `Build` folder next to this one (`../Build/Feer.exe`). The whole `Build` folder is the game: it can be copied anywhere.
+- **Unity's report:** `build.log` in this folder. When the build fails, the reason is in it.
+- **Unity's working files:** the `Library` folder. It is made again when it is missing.
+
+### Building without build.cmd
+
+`build.cmd` runs the editor method `PortBuild.BuildWindows`. It can also be run by hand, or from Unity's own window, with this folder opened as a project:
 
 ```
 Unity.exe -quit -projectPath <this folder> -executeMethod PortBuild.BuildWindows -logFile build.log
 ```
+
+## Saves
 
 Saves are kept in `%USERPROFILE%\AppData\LocalLow\Hansjoerg Mikesch\Feer`.
 
