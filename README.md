@@ -119,16 +119,18 @@ Unity builds without opening its window. The first build takes longest, because 
 
 ### Where things end up
 
-- **The game:** `Feer.exe` in a `Build` folder next to this one (`../Build/Feer.exe`). The whole `Build` folder is the game: it can be copied anywhere.
-- **Unity's report:** `build.log` in this folder. When the build fails, the reason is in it.
+- **The game:** `Feer.exe` in `build\Feer`. That whole folder is the game: it can be copied anywhere.
+- **Unity's report:** `build\unity.log`. When the build fails, the reason is in it.
 - **Unity's working files:** the `Library` folder. It is made again when it is missing.
+
+The `build` folder can be deleted at any time: the next build makes it again.
 
 ### Building without build.cmd
 
-`build.cmd` runs the editor method `PortBuild.BuildWindows`. It can also be run by hand, or from Unity's own window, with this folder opened as a project:
+`build.cmd` runs the editor method `PortBuild.BuildWindows`. It can also be run by hand, or from Unity's own window, with this folder opened as a project. Make the `build` folder first if it is not there, for Unity's report:
 
 ```
-Unity.exe -quit -projectPath <this folder> -executeMethod PortBuild.BuildWindows -logFile build.log
+Unity.exe -quit -projectPath <this folder> -executeMethod PortBuild.BuildWindows -logFile build\unity.log
 ```
 
 ## Saves

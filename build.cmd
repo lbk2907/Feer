@@ -1,9 +1,9 @@
 @echo off
-rem Builds FEER for Windows into ..\Build\Feer.exe with Unity 2020.3.15f2, the version the original was made with.
+rem Builds FEER for Windows into build\Feer with Unity 2020.3.15f2, the version the original was made with.
 rem It always asks where Unity.exe is; Enter keeps the path it shows. That is the path used last time, which it keeps
 rem in build-settings.txt (this PC's own: .gitignore leaves it out of the repository), or else Unity Hub's own folder
 rem for editors. A folder holding Unity.exe, or holding Editor\Unity.exe, is taken too.
-rem Unity's own report goes to build.log.
+rem Unity's own report goes to build\unity.log.
 setlocal
 set "HERE=%~dp0"
 set "PROJECT=%HERE:~0,-1%"
@@ -23,10 +23,11 @@ if not exist "%UNITY%" goto notfound
 setlocal EnableDelayedExpansion
 > "!SETTINGS!" echo(UNITY=!UNITY!
 endlocal
-"%UNITY%" -batchmode -quit -projectPath "%PROJECT%" -buildTarget Win64 -executeMethod PortBuild.BuildWindows -logFile "%HERE%build.log"
+if not exist "%HERE%build" mkdir "%HERE%build"
+"%UNITY%" -batchmode -quit -projectPath "%PROJECT%" -buildTarget Win64 -executeMethod PortBuild.BuildWindows -logFile "%HERE%build\unity.log"
 if errorlevel 1 goto failed
-findstr /c:"PORTBUILD RESULT: Succeeded" "%HERE%build.log" >nul || goto failed
-echo Built ..\Build\Feer.exe, in the folder above this one.
+findstr /c:"PORTBUILD RESULT: Succeeded" "%HERE%build\unity.log" >nul || goto failed
+echo Built build\Feer\Feer.exe
 exit /b 0
 :notfound
 echo There is no Unity.exe at "%UNITY%".
@@ -35,5 +36,5 @@ if %TRIES% lss 3 goto ask
 echo Unity was not found. Install Unity 2020.3.15f2 and run build.cmd again.
 exit /b 1
 :failed
-echo The build failed: see build.log
+echo The build failed: see build\unity.log
 exit /b 1

@@ -6,4 +6,4 @@ UserSettings/
 *.csproj
 *.sln
 build-settings.txt
-build.log
+/build/
