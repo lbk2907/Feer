@@ -155,12 +155,6 @@ public class PortInput : MonoBehaviour
 			PortControlsMenu.Back();
 			return true;
 		}
-		// Update dialog shown after the logo: Esc = No
-		if (PortUpdater.DialogOpen)
-		{
-			PortUpdater.Decline();
-			return true;
-		}
 		// Editing a field: Esc only cancels the edit (handled by the accessibility plugin)
 		if (UAP_AccessibilityManager.PortIsInteracting())
 		{

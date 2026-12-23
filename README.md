@@ -25,7 +25,8 @@ These features depended on services that no longer exist or have no meaning offl
 
 - Online leaderboards and friends
 - In-app purchases (the Factory theme is unlocked)
-- Analytics
+- Analytics, including the analytics and crash reports that Unity itself would send
+- The update check that earlier versions of this port had; the game no longer looks for new versions
 - Sharing
 - Google TTS
 
